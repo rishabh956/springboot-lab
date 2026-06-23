@@ -33,7 +33,8 @@ public class MyController {
 	@GetMapping("/{userId}")
 	public ResponseEntity<User> getOneUser(@PathVariable Long userId)
 	{
-		return new ResponseEntity<>((userService.getUser(userId)),HttpStatus.OK);
+		User user = userService.getUser(userId) ;
+		return new ResponseEntity<>((user),HttpStatus.OK);
 	}
 	
 	@PostMapping
@@ -46,7 +47,7 @@ public class MyController {
 	public ResponseEntity<List<User>> getAllUser()
 	{
 		List<User> list = userService.getAllUser();
-		return new ResponseEntity<>(list,HttpStatus.CREATED);
+		return new ResponseEntity<>(list,HttpStatus.OK);
 		
 	}
 	
@@ -62,5 +63,7 @@ public class MyController {
 		userService.deleteUser(userId);
 		return new ResponseEntity<>(new User(),HttpStatus.OK);
 	}
+	
+	
 
 }

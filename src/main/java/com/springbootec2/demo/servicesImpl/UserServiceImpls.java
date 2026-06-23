@@ -15,19 +15,34 @@ import com.springbootec2.demo.services.UserService;
 @Service
 public class UserServiceImpls implements UserService {
 
-	@Autowired
+	
 	UserRepo userRepo ;
+	
+
+	public UserServiceImpls(UserRepo userRepo)
+	{
+		this.userRepo = userRepo ;
+	}
 	
 	@Override
 	@Cacheable(value = "userdata", key = "#userId")
 	public User getUser(Long userId) {
-		// TODO Auto-generated method stub
+		// TODO Auto-generated method stub Long userId
 		return userRepo.findById(userId).get();
 	}
 
 	@Override
 	public User createUser(User user) {
 		// TODO Auto-generated method stub
+//		long start = System.currentTimeMillis();
+//         for(int i=0;i<10000;i++)
+//         {
+//        	 User u1 = new User(i+99,"Ganesha::"+i+"1+","01001");
+//        	 userRepo.save(u1);
+//         }
+//         long end = System.currentTimeMillis();
+//         long exeTime = (end-start)/1000 ;
+//         System.out.println("Execution time :: "+exeTime+" seconds");
 		return userRepo.save(user);
 	}
 
